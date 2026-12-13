@@ -97,6 +97,16 @@ By default, `docker-compose.yml` binds the UI to `127.0.0.1:8088` so it is not e
 - Freqtrade with `api_server.enabled: true` on each bot you want to connect
 - Docker & Docker Compose (or Python 3.11+)
 
+## Disclaimer
+
+This software is provided **"as is"**, without warranty of any kind, express or implied.
+
+Cryptocurrency and derivatives trading involves a high risk of financial loss. Nothing in this repository is financial, investment, or trading advice. Because this interface can submit live execution commands to your Freqtrade instances (such as starting/stopping bots, entering or exiting positions, and canceling orders), you should always test your setup in `dry_run` mode first and verify your network and authentication configuration before connecting live accounts.
+
+By using this software, you accept full responsibility for your trading decisions, infrastructure security, and any outcomes. The author and contributors assume **no liability** for any financial losses, missed or unintended trades, display inaccuracies, bugs, API/network outages, or security incidents arising from the use or misuse of this application.
+
+This is an independent community project and is not affiliated with or officially endorsed by the Freqtrade project.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
