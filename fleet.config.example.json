@@ -1,0 +1,23 @@
+{
+  "fleet_name": "FLEET",
+  "subtitle": "Freqtrade Deck",
+  "poll_interval_seconds": 5,
+  "bots": [
+    {
+      "id": "bot-trend",
+      "name": "Trend Follower",
+      "url": "http://freqtrade-trend:8080",
+      "username": "freqtrader",
+      "password": "changeme",
+      "color": "#35e6c0"
+    },
+    {
+      "id": "bot-reversion",
+      "name": "Mean Reversion",
+      "url": "http://freqtrade-reversion:8080",
+      "username": "freqtrader",
+      "password": "changeme",
+      "color": "#64b5f6"
+    }
+  ]
+}

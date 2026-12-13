@@ -1,0 +1,24 @@
+services:
+  fleet-ui:
+    build: .
+    container_name: freqtrade-fleet-ui
+    restart: unless-stopped
+    ports:
+      # Safe default: bind to localhost only (use SSH tunnel, reverse proxy, or change to your Tailscale IP).
+      # Example for Tailscale: "100.x.y.z:8088:8088"
+      # Example behind a local reverse proxy (Caddy/Nginx): keep "127.0.0.1:8088:8088"
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./fleet.config.json:/app/fleet.config.json:ro
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - FLEET_CONFIG_PATH=/app/fleet.config.json
+    # Uncomment if your Freqtrade containers run on a shared Docker network:
+    # networks:
+    #   - freqtrade-net
+
+# networks:
+#   freqtrade-net:
+#     external: true

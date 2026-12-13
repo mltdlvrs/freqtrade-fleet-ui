@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLEET · Freqtrade Deck</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg?v=1" />
+  <link rel="stylesheet" href="/static/styles.css?v=1" />
+  <script src="/static/vendor/lightweight-charts.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="fleet-title-group">
+          <span class="live-dot" id="global-dot"></span>
+          <span class="fleet-name" id="fleet-name">FLEET</span>
+          <span class="t-dim">|</span>
+          <span class="fleet-sub" id="fleet-sub">Freqtrade Deck</span>
+        </div>
+        <div class="header-meta tabular" id="header-meta">Connecting to fleet…</div>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="nav-tabs" aria-label="Primary sections">
+          <button class="n-tab" id="pg-overview" data-active="true" onclick="window.FleetApp.setPage('overview')">Overview &amp; Matrix</button>
+          <button class="n-tab" id="pg-chart" data-active="false" onclick="window.FleetApp.setPage('chart')">Chart &amp; Trade</button>
+          <button class="n-tab" id="pg-logs" data-active="false" onclick="window.FleetApp.setPage('logs')">Logs &amp; Health</button>
+        </nav>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="n-btn n-btn-skip mono" id="skip-confirm-btn" style="display:none;"
+            onclick="window.FleetApp.toggleSkipConfirm()" title="Action confirmations are skipped — click to re-enable confirmation prompts">
+            <svg class="n-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.8 3.6 9h4.2L7 14.2 12.4 7H8.2L9 1.8z"/></svg>
+            <span>Confirm: OFF</span>
+          </button>
+          <button class="n-btn n-btn-sound mono" id="sound-btn" data-active="true"
+            onclick="window.FleetApp.toggleSound()" title="Toggle trade event audio cues">
+            Sound
+          </button>
+          <button class="n-btn n-btn-privacy mono" id="privacy-btn" data-active="false"
+            onclick="window.FleetApp.togglePrivacy()" title="Redact dollar values, stakes, bot &amp; strategy names (Shift+P)">
+            <svg class="n-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>
+            <span>Privacy</span>
+          </button>
+          <button class="n-btn mono" onclick="window.FleetApp.refreshNow()" title="Force refresh telemetry now">
+            <svg class="n-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.5v2.8h-2.8"/></svg>
+            <span>Sync</span>
+          </button>
+          <button class="n-btn mono" id="logout-btn" style="display:none;" onclick="window.FleetApp.logout()" title="Sign out of this session">
+            <svg class="n-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v8.4a1.3 1.3 0 0 0 1.3 1.3h2.7"/><path d="M10.5 11.2 13.7 8l-3.2-3.2"/><path d="M13.5 8H6"/></svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Persistent Active Bot Instance Switcher -->
+    <div id="bot-switcher-bar" class="switcher-bar"></div>
+
+    <!-- Main Dynamic Viewport -->
+    <main id="stage"></main>
+
+    <!-- Compact Live Rendering & Telemetry Performance Footer -->
+    <footer id="perf-footer" class="perf-footer tabular" aria-label="Webapp rendering and telemetry performance"></footer>
+  </div>
+
+  <div id="trade-notifs" class="notif-stack" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
+  <div id="fleet-tooltip" class="fleet-tooltip" role="tooltip"></div>
+  <div id="fleet-action-menu" class="n-action-menu" aria-hidden="true"></div>
+  <div id="fleet-modal-root" class="n-modal-backdrop" aria-hidden="true"></div>
+
+  <script src="/static/charts.js?v=1"></script>
+  <script src="/static/app.js?v=1"></script>
+</body>
+</html>
